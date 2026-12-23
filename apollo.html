@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Share your hiring requirement | EarlyJobs</title>
+  <meta name="description" content="Apollo Homecare team: review your hiring requirements and share the remaining details with Krish at EarlyJobs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apollo Homecare | Share hiring requirements">
+  <meta property="og:description" content="Prepared for the Apollo Homecare team by Krish Raina, EarlyJobs. Review your draft and share the remaining details.">
+  <meta property="og:url" content="https://mail.raina-448.workers.dev/apollo.html">
+  <meta property="og:image" content="https://mail.raina-448.workers.dev/apollo-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:image:alt" content="Apollo Homecare hiring outreach card from Krish Raina at EarlyJobs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://mail.raina-448.workers.dev/apollo-preview.jpg">
+  <style>
+    .launch-pending main { visibility: hidden; }
+    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fff; color: #111; text-align: center }
+    a.btn { display: inline-block; background: #111; color: #fff; padding: 18px 32px; border-radius: 12px; font-size: 18px; text-decoration: none }
+    p { font-size: 16px; margin-top: 24px }
+  main {max-width:680px;padding:32px 20px} h1 {font-size:clamp(28px,5vw,40px)} p {line-height:1.6} a.btn {margin:8px; background:#194d39}
+  </style>
+  <script>
+    // Hide the fallback only when JavaScript runs; keep it usable without JS.
+    document.documentElement.classList.add('launch-pending');
+    let fallbackReady = false;
+    function revealFallback() {
+      if (fallbackReady && document.visibilityState === 'visible') {
+        document.documentElement.classList.remove('launch-pending');
+      }
+    }
+    setTimeout(function () {
+      fallbackReady = true;
+      revealFallback();
+    }, 1800);
+    document.addEventListener('visibilitychange', revealFallback);
+    window.addEventListener('pageshow', revealFallback);
+  </script>
+</head>
+<body>
+  <main><h1>Share your hiring requirement</h1><p id="draft-guidance">Review the Apollo Homecare draft and fill in the remaining details.</p>
+    <a class="btn" id="m" href="mailto:raina@earlyjobs.in?subject=Hiring%20requirement%20%7C%20Apollo%20Homecare&amp;body=Hi%20Krish%2C%20please%20find%20our%20hiring%20requirement%20below%3A%0D%0A%0D%0ARole%3A%20Homecare%20Nurse%0D%0A%0D%0ANumber%20of%20openings%20still%20available%3A%0D%0A%0D%0AWork%20location%20%2F%20branch%3A%20Hyderabad%2C%20Chennai%2C%20Delhi%2C%20Kolkata%2C%20Mumbai%2C%20Indore%2C%20Bangalore%2C%20Madurai%2C%20Mysore%20and%20Guwahati%0D%0A%0D%0ASalary%20range%3A%0D%0A%0D%0ARequired%20qualifications%20and%20experience%3A%20GDA%20%2F%20ANM%20%2F%20GNM%20%2F%20BSc%20Nursing%20%2F%20Other%20Nursing%20Courses.%20Freshers%20and%20experienced%20candidates%20can%20apply.%0D%0A%0D%0AShift%20timings%3A%2012%20hours%20%2F%2024%20hours%0D%0A%0D%0AExpected%20joining%20date%3A%0D%0A%0D%0AHR%20contact%20for%20coordination%3A%0D%0A%0D%0AResponsibilities%3A%20Home-based%20patient%20care%2C%20vital-sign%20monitoring%2C%20prescribed%20medication%20administration%2C%20wound%20dressing%2C%20catheter%20care%2C%20personal%20hygiene%20assistance%20and%20maintaining%20patient%20records%E2%80%94as%20applicable%20to%20the%20candidate%E2%80%99s%20qualification%20and%20assigned%20role.%0D%0A%0D%0ABenefits%3A%20PF%20%26%20ESI%3B%20sick%20leave%2C%20casual%20leave%20and%20weekly%20off%3B%20food%20and%20accommodation%20where%20applicable%3B%20experience%20letter%20after%20six%20months.%0D%0A%0D%0APlease%20confirm%20if%20EarlyJobs%20can%20support%20this%20requirement.">Open in email app</a>
+    <p id="email-help" role="status">If your email app does not open, use the button above.</p>
+    <p><a href="mailto:raina@earlyjobs.in">raina@earlyjobs.in</a> · <a href="https://www.earlyjobs.ai/">EarlyJobs</a></p>
+  </main>
+  
+<script>
+    function detectDevice(nav) {
+      const ua = nav.userAgent || '';
+      const platform = nav.userAgentData?.platform || nav.platform || '';
+      if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && nav.maxTouchPoints > 1)) return 'ios';
+      if (/Android/i.test(ua) || /Android/i.test(platform)) return 'android';
+      if (nav.userAgentData?.mobile || /Mobile/i.test(ua)) return 'mobile';
+      return 'desktop';
+    }
+    const device = detectDevice(navigator);
+    const help = document.getElementById('email-help');
+    const emailLink = document.getElementById('m');
+    const guidance = {
+      ios: 'If nothing opens, tap “Open in email app”. Make sure an email app is set up on your iPhone or iPad.',
+      android: 'If prompted, choose your email app. If nothing opens, tap “Open in email app”.',
+      mobile: 'If nothing opens, tap “Open in email app”. If you are inside WhatsApp, try opening this page in your browser.',
+      desktop: 'If nothing opens, click “Open in email app”. Your computer needs a default email app or browser mail handler.'
+    };
+    help.textContent = guidance[device];
+    const draftGuidance = document.getElementById('draft-guidance');
+
+    // Always rebuild from the original HTML, never from the previous route.
+    const originalDraft = emailLink.getAttribute('href');
+    const subjectLink = originalDraft.split('&body=')[0];
+    const mixedBody = decodeURIComponent(originalDraft.split('&body=')[1]);
+    const instruction = '[Paste your job description here, or fill in the details below.]';
+    const formBody = mixedBody;
+    let lastMode = null;
+
+    function getMode() {
+      const hash = window.location.hash;
+      const search = window.location.search;
+      const queryMode = new URLSearchParams(search).get('mode');
+      if (hash === '#jd') return 'jd';
+      if (hash === '#form') return 'template';
+      if (search === '?jd' || queryMode === 'jd') return 'jd';
+      if (search === '?form' || queryMode === 'template') return 'template';
+      return 'mixed';
+    }
+
+    function refreshDraft() {
+      const mode = getMode();
+      const changed = mode !== lastMode;
+      const body = mode === 'jd' ? '' : mode === 'template' ? formBody : mixedBody;
+      const target = subjectLink + '&body=' + encodeURIComponent(body);
+      emailLink.setAttribute('href', target);
+      draftGuidance.textContent = mode === 'jd'
+        ? 'Paste your existing job description into the blank email draft.'
+        : mode === 'template' ? 'Review the Apollo Homecare draft and fill in the remaining details.'
+        : 'Review the Apollo Homecare draft and fill in the remaining details.';
+      lastMode = mode;
+      // A hash change may keep this page alive. Reopen only if the option changes.
+      if (changed) {
+        try { window.location.assign(target); } catch (_) { /* Use the button instead. */ }
+      }
+    }
+
+    window.addEventListener('hashchange', refreshDraft);
+    window.addEventListener('pageshow', refreshDraft);
+    refreshDraft();
+  </script>
+</body>
+</html>
