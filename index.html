@@ -71,22 +71,6 @@
     const device = detectDevice(navigator);
     const help = document.getElementById('email-help');
     const emailLink = document.getElementById('m');
-    const shortcut = window.location.hash;
-    const mode = shortcut === '#jd' ? 'jd'
-      : shortcut === '#form' ? 'template'
-      : new URLSearchParams(window.location.search).get('mode');
-    const draftGuidance = document.getElementById('draft-guidance');
-    if (mode === 'jd') {
-      emailLink.setAttribute('href', 'mailto:raina@earlyjobs.in?subject=Hiring%20Requirement%20%7C%20EarlyJobs');
-      draftGuidance.textContent = 'Paste your existing job description into the blank email draft.';
-    } else if (mode === 'template') {
-      const draft = emailLink.getAttribute('href');
-      const body = decodeURIComponent(draft.split('&body=')[1]);
-      const instruction = '[Paste your job description here, or fill in the details below.]';
-      emailLink.setAttribute('href', 'mailto:raina@earlyjobs.in?subject=Hiring%20Requirement%20%7C%20EarlyJobs&body=' +
-        encodeURIComponent(body.replace(instruction + '\r\n\r\n', '')));
-      draftGuidance.textContent = 'Fill in the short hiring template in your email draft.';
-    }
     const guidance = {
       ios: 'If nothing opens, tap “Open in email app”. Make sure an email app is set up on your iPhone or iPad.',
       android: 'If prompted, choose your email app. If nothing opens, tap “Open in email app”.',
@@ -95,14 +79,51 @@
     };
     help.textContent = guidance[device];
     const manualBody = document.getElementById('manual-body');
-    const bodyPart = emailLink.getAttribute('href').split('&body=')[1];
     const template = document.getElementById('manual-template');
-    if (bodyPart !== undefined) {
-      manualBody.value = decodeURIComponent(bodyPart);
-      template.hidden = false;
-      document.getElementById('manual-jd').hidden = mode === 'template';
-    }
+    const manualJD = document.getElementById('manual-jd');
     const copyStatus = document.getElementById('copy-status');
+    const draftGuidance = document.getElementById('draft-guidance');
+
+    // Always rebuild from the original HTML, never from the previous route.
+    const originalDraft = emailLink.getAttribute('href');
+    const subjectLink = originalDraft.split('&body=')[0];
+    const mixedBody = decodeURIComponent(originalDraft.split('&body=')[1]);
+    const instruction = '[Paste your job description here, or fill in the details below.]';
+    const formBody = mixedBody.replace(instruction + '\r\n\r\n', '');
+    let lastMode = null;
+
+    function getMode() {
+      const hash = window.location.hash;
+      const search = window.location.search;
+      const queryMode = new URLSearchParams(search).get('mode');
+      if (hash === '#jd') return 'jd';
+      if (hash === '#form') return 'template';
+      if (search === '?jd' || queryMode === 'jd') return 'jd';
+      if (search === '?form' || queryMode === 'template') return 'template';
+      return 'mixed';
+    }
+
+    function refreshDraft() {
+      const mode = getMode();
+      const changed = mode !== lastMode;
+      const body = mode === 'jd' ? '' : mode === 'template' ? formBody : mixedBody;
+      const target = subjectLink + '&body=' + encodeURIComponent(body);
+      emailLink.setAttribute('href', target);
+      draftGuidance.textContent = mode === 'jd'
+        ? 'Paste your existing job description into the blank email draft.'
+        : mode === 'template' ? 'Fill in the short hiring template in your email draft.'
+        : 'Paste an existing job description or use the short template in the email.';
+      manualBody.value = body;
+      template.hidden = mode === 'jd';
+      manualJD.hidden = mode === 'template';
+      if (changed) copyStatus.textContent = '';
+      lastMode = mode;
+      // A hash change may keep this page alive. Reopen only if the option changes.
+      if (changed) {
+        try { window.location.assign(target); } catch (_) { /* Use the button instead. */ }
+      }
+    }
+
     document.querySelectorAll('button[data-copy]').forEach(button => {
       button.addEventListener('click', async () => {
         const field = document.getElementById(button.getAttribute('data-copy'));
@@ -116,14 +137,9 @@
         }
       });
     });
-    // mailto respects the visitor's configured app on every platform.
-    // UA detection cannot reveal which mail apps are installed.
-    // Keep the normal link available if automatic launching is blocked.
-    try {
-      window.location.assign(emailLink.href);
-    } catch (_) {
-      // The button remains a user-initiated fallback.
-    }
+    window.addEventListener('hashchange', refreshDraft);
+    window.addEventListener('pageshow', refreshDraft);
+    refreshDraft();
   </script>
 </body>
 </html>
