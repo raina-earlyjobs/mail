@@ -46,7 +46,10 @@
     const device = detectDevice(navigator);
     const help = document.getElementById('email-help');
     const emailLink = document.getElementById('m');
-    const mode = new URLSearchParams(window.location.search).get('mode');
+    const shortcut = window.location.hash;
+    const mode = shortcut === '#jd' ? 'jd'
+      : shortcut === '#form' ? 'template'
+      : new URLSearchParams(window.location.search).get('mode');
     const draftGuidance = document.getElementById('draft-guidance');
     if (mode === 'jd') {
       emailLink.setAttribute('href', 'mailto:raina@earlyjobs.in');
